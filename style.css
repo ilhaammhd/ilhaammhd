@@ -834,6 +834,27 @@ a {
   color: var(--ink-muted);
 }
 
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 960px;
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.about-grid p {
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.about-grid b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 /* =========================================
    EXPERIENCE — BENTO SHOWCASE & TELEMETRY
    ========================================= */
@@ -2627,6 +2648,7 @@ a {
     display: none;
   }
 
+  .about-grid,
   .edu-grid,
   .cards,
   .service-grid,

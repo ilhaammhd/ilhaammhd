@@ -1,11 +1,18 @@
 # Ilhaam Muhammed Jafar
 
 **AI Agent & Automation Engineer** · Currently **AI Engineer at Codnov.AI**  
-[![Email](https://img.shields.io/badge/Email-muhammedilhaam68%40gmail.com-111111?style=flat-square)](mailto:muhammedilhaam68@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live%20Website-111111?style=flat-square)](https://ilhaammhd.github.io/ilhaammhd/)
+[![Email](https://img.shields.io/badge/Email-muhammedilhaam68%40gmail.com-27272A?style=flat-square)](mailto:muhammedilhaam68@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ilhaam--jafar-0A66C2?style=flat-square)](https://linkedin.com/in/ilhaam-jafar)
-[![Status](https://img.shields.io/badge/Available-Full--Time%20%26%20Freelance-10B981?style=flat-square)](mailto:muhammedilhaam68@gmail.com)
+[![Status](https://img.shields.io/badge/Available-Full--Time%20%26%20Freelance-10B981?style=flat-square)](https://ilhaammhd.github.io/ilhaammhd/#services)
 
-I design and ship production AI systems that execute real multi-step business workflows — not just answer chat prompts. My work spans tool-calling AI copilots, event-driven backend automation, RAG and structured extraction pipelines, private self-hosted LLMs, and full-stack web/mobile applications, always built with role-based access control (RBAC), human-in-the-loop approvals, and complete auditability.
+---
+
+### About Me
+
+I am an **AI Engineer** specializing in production multi-step AI agents, workflow automation, and full-stack AI systems that execute real business operations — not just answer chat prompts. Currently building enterprise AI copilots, multi-channel automation pipelines, and SaaS platforms at **Codnov.AI**, with prior hands-on experience deploying quantized computer-vision and embedded edge ML systems on **Raspberry Pi 5** and **ESP32**.
+
+My engineering approach bridges applied AI (`Claude API`, `Ollama`, `RAG`, `FAISS`, `YOLOv8`, `TFLite`) with disciplined backend and full-stack software architecture (`Python`, `FastAPI`, `PostgreSQL`, `Celery`, `Redis`, `TypeScript`, `Next.js`, `Docker`) — enforcing role-based access control (RBAC), human-in-the-loop approvals, cost guardrails, and automated test coverage across every system I ship.
 
 ---
 
