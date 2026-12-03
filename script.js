@@ -138,7 +138,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     if (!target) return;
     e.preventDefault();
     anchor.blur();
-    const offset = hash === '#top' ? 0 : window.innerWidth <= 820 ? 70 : 88;
+    const offset = hash === '#top' ? 0 : 20;
     const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
     smoothScrollTo(y);
     history.pushState(null, '', hash);
