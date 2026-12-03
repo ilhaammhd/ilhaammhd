@@ -3141,19 +3141,26 @@ a {
 }
 
 /* =========================================================
-   FULL-BLEED ALTERNATING DARK AURORA SECTIONS
-   (Hero + Capabilities + About remain Editorial Light)
+   FULL-BLEED MULTI-COLOR DARK AURORA SECTIONS
+   (Hero remains Editorial Light; every section below has its own curated Aurora world)
    ========================================================= */
 .section-aurora {
   position: relative;
   width: 100%;
   padding: 96px 0;
   color: #ffffff;
-  background-color: #080b09;
+  background-color: #080a0d;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aurora-violet {
+  background-image:
+    linear-gradient(180deg, rgba(8, 7, 14, 0.84) 0%, rgba(10, 8, 18, 0.28) 24%, rgba(10, 8, 18, 0.3) 76%, rgba(7, 9, 10, 0.88) 100%),
+    radial-gradient(ellipse 75% 60% at 76% 28%, rgba(139, 92, 246, 0.24) 0%, transparent 65%),
+    url('assets/aurora-violet.webp');
 }
 
 .aurora-emerald {
@@ -3170,18 +3177,38 @@ a {
     url('assets/aurora-amber.webp');
 }
 
+.aurora-sapphire {
+  background-image:
+    linear-gradient(180deg, rgba(6, 9, 15, 0.84) 0%, rgba(7, 12, 22, 0.26) 24%, rgba(7, 12, 22, 0.28) 76%, rgba(8, 8, 11, 0.88) 100%),
+    radial-gradient(ellipse 75% 60% at 28% 36%, rgba(14, 165, 233, 0.22) 0%, transparent 65%),
+    url('assets/aurora-sapphire.webp');
+}
+
+.aurora-rose {
+  background-image:
+    linear-gradient(180deg, rgba(11, 7, 10, 0.84) 0%, rgba(16, 8, 13, 0.26) 24%, rgba(16, 8, 13, 0.28) 76%, rgba(6, 10, 11, 0.88) 100%),
+    radial-gradient(ellipse 75% 60% at 68% 34%, rgba(244, 63, 94, 0.2) 0%, transparent 65%),
+    url('assets/aurora-rose.webp');
+}
+
+.aurora-teal {
+  background-image:
+    linear-gradient(180deg, rgba(6, 11, 12, 0.84) 0%, rgba(6, 14, 16, 0.28) 24%, rgba(6, 14, 16, 0.3) 76%, rgba(8, 8, 8, 0.88) 100%),
+    radial-gradient(ellipse 75% 60% at 22% 30%, rgba(20, 184, 166, 0.22) 0%, transparent 65%),
+    url('assets/aurora-teal.webp');
+}
+
 .contact-band.section-aurora {
   padding-bottom: 36px;
 }
 
 /* Section Headers on Dark Aurora */
-.aurora-emerald .eyebrow {
-  color: #6ee7b7;
-}
-
-.aurora-amber .eyebrow {
-  color: #fdba74;
-}
+.aurora-violet .eyebrow   { color: #c4b5fd; }
+.aurora-emerald .eyebrow  { color: #6ee7b7; }
+.aurora-amber .eyebrow    { color: #fdba74; }
+.aurora-sapphire .eyebrow { color: #7dd3fc; }
+.aurora-rose .eyebrow     { color: #fda4af; }
+.aurora-teal .eyebrow     { color: #5eead4; }
 
 .section-aurora .title {
   color: #ffffff;
@@ -3189,6 +3216,55 @@ a {
 
 .section-aurora .title em {
   color: rgba(255, 255, 255, 0.68);
+}
+
+/* About & Core Capability Pillars on Royal Violet Aurora */
+.section-aurora.about .big {
+  color: #ffffff;
+}
+
+.section-aurora.about .big em {
+  color: #c4b5fd;
+}
+
+.section-aurora .about-grid {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.section-aurora .about-grid p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.section-aurora .about-grid b {
+  color: #ffffff;
+}
+
+.section-aurora .capabilities {
+  margin-top: 44px;
+}
+
+.section-aurora .cap-card {
+  background: rgba(13, 10, 22, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.section-aurora .cap-card:hover {
+  border-color: rgba(167, 139, 250, 0.48);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.48);
+}
+
+.section-aurora .cap-card h3 {
+  color: #ffffff;
+}
+
+.section-aurora .cap-card p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.section-aurora .cap-meta {
+  border-top-color: rgba(255, 255, 255, 0.12);
+  color: #ddd6fe;
 }
 
 /* Header Action Pills & Buttons inside Dark Aurora */
@@ -3446,11 +3522,17 @@ a {
   color: rgba(255, 255, 255, 0.76);
 }
 
-/* Skills Grid on Emerald Aurora */
+/* Skills Grid on Sapphire Aurora */
 .section-aurora .skill {
-  background: rgba(10, 16, 13, 0.72);
+  background: rgba(8, 13, 24, 0.72);
   border-color: rgba(255, 255, 255, 0.13);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.24s ease;
+}
+
+.section-aurora .skill:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.42);
 }
 
 .section-aurora .skill h4 {
@@ -3461,23 +3543,23 @@ a {
   color: rgba(255, 255, 255, 0.76);
 }
 
-/* Services Cards on Amber Aurora */
+/* Services Cards on Rose-Ruby Aurora */
 .section-aurora .service-card {
-  background: rgba(16, 12, 9, 0.72);
-  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(18, 9, 13, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
 }
 
 .section-aurora .service-card:hover {
-  border-color: rgba(251, 146, 60, 0.45);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.46);
+  border-color: rgba(251, 113, 133, 0.48);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.48);
 }
 
 .section-aurora .service-num {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.16);
-  color: #fdba74;
+  color: #fda4af;
 }
 
 .section-aurora .service-card h3 {
@@ -3497,7 +3579,7 @@ a {
 }
 
 .section-aurora .service-points li::before {
-  color: #fb923c;
+  color: #fb7185;
 }
 
 .section-aurora .service-cta {
@@ -3512,21 +3594,21 @@ a {
   color: #111111;
 }
 
-/* Education & Certifications on Emerald Aurora */
+/* Education & Certifications on Teal Aurora */
 .section-aurora .edu-main {
   background:
-    radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.2), transparent 55%),
-    rgba(9, 16, 12, 0.8);
-  border: 1px solid rgba(52, 211, 153, 0.28);
+    radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.22), transparent 55%),
+    rgba(7, 16, 18, 0.8);
+  border: 1px solid rgba(45, 212, 191, 0.3);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
 }
 
 .section-aurora .cgpa span {
-  color: #6ee7b7;
+  color: #5eead4;
 }
 
 .section-aurora .certs {
-  background: rgba(10, 16, 13, 0.72);
+  background: rgba(7, 15, 17, 0.72);
   border-color: rgba(255, 255, 255, 0.13);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
 }
