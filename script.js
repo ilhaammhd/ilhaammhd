@@ -45,12 +45,12 @@ if (heroSection && navPill) {
         navLinks.forEach((a) => a.classList.remove('active'));
       }
     },
-    { threshold: 0.72 }
+    { threshold: 0.15 }
   );
   stickyObserver.observe(heroSection);
 }
 
-const sections = ['experience', 'work', 'skills', 'services', 'education']
+const sections = ['about', 'experience', 'work', 'skills', 'services', 'education']
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
@@ -60,7 +60,12 @@ const navObserver = new IntersectionObserver(
       if (entry.isIntersecting) {
         const id = `#${entry.target.id}`;
         navLinks.forEach((a) => {
-          a.classList.toggle('active', a.getAttribute('href') === id);
+          const isActive = a.getAttribute('href') === id;
+          a.classList.toggle('active', isActive);
+          if (isActive && navPill && navPill.scrollWidth > navPill.clientWidth) {
+            const targetLeft = a.offsetLeft - navPill.clientWidth / 2 + a.clientWidth / 2;
+            navPill.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          }
         });
       }
     });
@@ -93,13 +98,15 @@ const smoothScrollTo = (targetY, duration = 620) => {
   scrollAnimId = requestAnimationFrame(step);
 };
 
-// Cancel programmatic glide immediately if user scrolls manually
-window.addEventListener('wheel', () => {
+// Cancel programmatic glide immediately if user scrolls or swipes manually
+const cancelGlide = () => {
   if (scrollAnimId) {
     cancelAnimationFrame(scrollAnimId);
     scrollAnimId = null;
   }
-}, { passive: true });
+};
+window.addEventListener('wheel', cancelGlide, { passive: true });
+window.addEventListener('touchstart', cancelGlide, { passive: true });
 
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (e) => {
