@@ -26,12 +26,12 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+  { threshold: 0.04, rootMargin: '0px 0px 40px 0px' }
 );
 
 revealEls.forEach((el) => revealObserver.observe(el));
 
-// 2. Zero-scroll-listener sticky nav pill & active section observer
+// 2. Zero-scroll-listener sticky nav pill & single-active section observer
 const heroSection = document.getElementById('top');
 const navPill = document.querySelector('.nav-pill');
 const navLinks = document.querySelectorAll('.nav-pill a');
@@ -54,23 +54,45 @@ const sections = ['about', 'experience', 'work', 'skills', 'services', 'educatio
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
+const activeSet = new Set();
+const syncActiveNav = () => {
+  if (!activeSet.size) return;
+  const focalY = window.innerHeight * 0.3;
+  let bestId = null;
+  let bestDist = Infinity;
+
+  sections.forEach((sec) => {
+    if (!activeSet.has(sec.id)) return;
+    const dist = Math.abs(sec.getBoundingClientRect().top - focalY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestId = `#${sec.id}`;
+    }
+  });
+
+  if (!bestId) return;
+  navLinks.forEach((a) => {
+    const isActive = a.getAttribute('href') === bestId;
+    a.classList.toggle('active', isActive);
+    if (isActive && navPill && navPill.scrollWidth > navPill.clientWidth) {
+      const targetLeft = a.offsetLeft - navPill.clientWidth / 2 + a.clientWidth / 2;
+      navPill.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+  });
+};
+
 const navObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        const id = `#${entry.target.id}`;
-        navLinks.forEach((a) => {
-          const isActive = a.getAttribute('href') === id;
-          a.classList.toggle('active', isActive);
-          if (isActive && navPill && navPill.scrollWidth > navPill.clientWidth) {
-            const targetLeft = a.offsetLeft - navPill.clientWidth / 2 + a.clientWidth / 2;
-            navPill.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-          }
-        });
+        activeSet.add(entry.target.id);
+      } else {
+        activeSet.delete(entry.target.id);
       }
     });
+    syncActiveNav();
   },
-  { rootMargin: '-32% 0px -56% 0px' }
+  { rootMargin: '-24% 0px -52% 0px' }
 );
 
 sections.forEach((sec) => navObserver.observe(sec));
@@ -115,7 +137,8 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     const target = document.querySelector(hash);
     if (!target) return;
     e.preventDefault();
-    const offset = hash === '#top' ? 0 : 86;
+    anchor.blur();
+    const offset = hash === '#top' ? 0 : window.innerWidth <= 820 ? 70 : 88;
     const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
     smoothScrollTo(y);
     history.pushState(null, '', hash);
